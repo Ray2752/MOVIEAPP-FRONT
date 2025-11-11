@@ -1,0 +1,99 @@
+<div class="p-5 d-flex justify-content-center align-items-center bg-dark min-vh-100">
+    <div class="border border-dark p-5 bg-primary rounded-4">
+        <h2 class="text-center mb-4 fw-bold">{{ isEditMode() ? 'Editar Película' : 'Agregar Película' }}</h2>
+        
+        <form [formGroup]="movieForm" (ngSubmit)="guardar()">
+            <div class="mb-3">
+                <label for="title" class="form-label fw-bold">Título *</label>
+                <input 
+                    type="text" 
+                    class="form-control rounded-4" 
+                    id="title"
+                    formControlName="title"
+                    placeholder="Ej: Interstellar"
+                >
+                <div *ngIf="movieForm.get('title')?.invalid && movieForm.get('title')?.touched" class="text-danger">
+                    El título es requerido
+                </div>
+
+                <label for="director" class="form-label fw-bold mt-3">Director *</label>
+                <input 
+                    type="text" 
+                    class="form-control rounded-4" 
+                    id="director"
+                    formControlName="director"
+                    placeholder="Ej: Christopher Nolan"
+                >
+                <div *ngIf="movieForm.get('director')?.invalid && movieForm.get('director')?.touched" class="text-danger">
+                    El director es requerido
+                </div>
+
+                <label for="genre" class="form-label fw-bold mt-3">Género *</label>
+                <input 
+                    type="text" 
+                    class="form-control rounded-4" 
+                    id="genre"
+                    formControlName="genre"
+                    placeholder="Ej: Ciencia ficción, Drama, Acción"
+                >
+                <div *ngIf="movieForm.get('genre')?.invalid && movieForm.get('genre')?.touched" class="text-danger">
+                    El género es requerido
+                </div>
+
+                <label for="poster" class="form-label fw-bold mt-3">URL del Poster</label>
+                <input 
+                    type="url" 
+                    class="form-control rounded-4" 
+                    id="poster"
+                    formControlName="poster"
+                    placeholder="https://ejemplo.com/poster.jpg"
+                >
+
+                <label for="releaseYear" class="form-label fw-bold mt-3">Año de estreno *</label>
+                <input 
+                    type="number" 
+                    class="form-control rounded-4" 
+                    id="releaseYear"
+                    formControlName="releaseYear"
+                    placeholder="2024"
+                >
+                <div *ngIf="movieForm.get('releaseYear')?.invalid && movieForm.get('releaseYear')?.touched" class="text-danger">
+                    El año de estreno es requerido
+                </div>
+
+                <label for="rating" class="form-label fw-bold mt-3">Calificación *</label>
+                <input 
+                    type="number" 
+                    class="form-control rounded-4" 
+                    id="rating"
+                    formControlName="rating"
+                    min="0" 
+                    max="10" 
+                    step="0.1"
+                >
+                <div *ngIf="movieForm.get('rating')?.invalid && movieForm.get('rating')?.touched" class="text-danger">
+                    La calificación debe estar entre 0 y 10
+                </div>
+
+                <label for="description" class="form-label fw-bold mt-3">Descripción *</label>
+                <textarea 
+                    class="form-control rounded-4" 
+                    id="description"
+                    formControlName="description"
+                    rows="3"
+                    placeholder="Escribe una breve descripción de la película..."
+                ></textarea>
+                <div *ngIf="movieForm.get('description')?.invalid && movieForm.get('description')?.touched" class="text-danger">
+                    La descripción es requerida
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center mt-4">
+                <button type="button" class="btn btn-danger me-3" (click)="cancelar()">Cancelar</button>
+                <button type="submit" class="btn btn-success ms-3" [disabled]="movieForm.invalid">
+                    {{ isEditMode() ? 'Actualizar' : 'Guardar' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

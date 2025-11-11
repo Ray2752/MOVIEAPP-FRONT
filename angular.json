@@ -59,7 +59,8 @@
               "buildTarget": "movieApp:build:production"
             },
             "development": {
-              "buildTarget": "movieApp:build:development"
+              "buildTarget": "movieApp:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"
